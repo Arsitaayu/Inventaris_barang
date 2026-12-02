@@ -5,6 +5,20 @@ import { BarangInventaris } from "../models/barang.js";
 
 const router = express.Router();
 
+// VALIDASI ID BARANG
+function validasiId(req, res, next) {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({
+            status: "Gagal",
+            message: "ID barang tidak valid."
+        });
+    }
+
+    next();
+}
+
 // Menampilkan semua data barang
 router.get("/", async (req, res) => {
     try {
@@ -64,9 +78,9 @@ router.post("/", async (req, res) => {
     }
 });
 
+
 // MENGEDIT DATA BARANG
-// MENGEDIT DATA BARANG
-router.put("/:id", async (req, res) => {
+router.put("/:id", validasiId, async (req, res) => {
     try {
         const { id } = req.params;
 
@@ -118,7 +132,7 @@ router.put("/:id", async (req, res) => {
 });
 
 // MENGHAPUS DATA BARANG
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", validasiId, async (req, res) => {
     try {
         const { id } = req.params;
 
@@ -156,6 +170,4 @@ router.delete("/:id", async (req, res) => {
         });
     }
 });
-
-
 export default router;
