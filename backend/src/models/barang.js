@@ -52,7 +52,24 @@ export class BarangInventaris extends Barang {
 
     constructor(data) {
         super(data);
-        this.#kondisi = data.kondisi || "baik";
+        this.#kondisi = data.kondisi?.trim().toLowerCase() || "baik";
+    }
+
+    // Validasi tambahan untuk kondisi barang
+    validasi() {
+        const pesanError = super.validasi();
+
+        if (pesanError) {
+            return pesanError;
+        }
+
+        const kondisiValid = ["baik", "rusak ringan", "rusak berat"];
+
+        if (!kondisiValid.includes(this.#kondisi)) {
+            return "Kondisi barang tidak valid.";
+        }
+
+        return null;
     }
 
     getDataUntukDatabase() {
