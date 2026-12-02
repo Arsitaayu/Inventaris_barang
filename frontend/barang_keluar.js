@@ -3,6 +3,7 @@ const API_URL = "http://localhost:5001/api";
 
 let daftarBarang = [];
 let daftarBarangKeluar = [];
+let transaksiSedangDisimpan = false;
 
 const tabel = document.getElementById("tabelBarangKeluar");
 const modal = document.getElementById("modalBarangKeluar");
@@ -239,6 +240,16 @@ document.getElementById("cariBarangKeluar")
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
+    if (transaksiSedangDisimpan) return;
+
+    transaksiSedangDisimpan = true;
+
+    const tombolSimpan = document.getElementById("btnSimpanKeluar");
+    const teksTombolAwal = tombolSimpan.textContent;
+
+    tombolSimpan.disabled = true;
+    tombolSimpan.textContent = "Menyimpan...";
+
     const id = document.getElementById("idKeluar").value;
 
     const data = {
@@ -284,6 +295,11 @@ form.addEventListener("submit", async function (event) {
     } catch (error) {
         console.error(error);
         alert(error.message);
+    } finally {
+        transaksiSedangDisimpan = false;
+
+        tombolSimpan.disabled = false;
+        tombolSimpan.textContent = teksTombolAwal;
     }
 });
 

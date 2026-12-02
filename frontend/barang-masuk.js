@@ -17,6 +17,7 @@ const pilihBarangMasuk = document.getElementById("pilihBarangMasuk");
 
 let daftarTransaksiMasuk = [];
 let transaksiSedangDiedit = null;
+let transaksiSedangDisimpan = false;
 
 // Format tanggal
 function formatTanggal(tanggal) {
@@ -187,6 +188,23 @@ cariBarangMasuk.addEventListener("input", () => {
 formBarangMasuk.addEventListener("submit", async (event) => {
     event.preventDefault();
 
+    if (transaksiSedangDisimpan) return;
+
+    transaksiSedangDisimpan = true;
+
+    const tombolSimpan = formBarangMasuk.querySelector(
+        'button[type="submit"]'
+    );
+
+    const teksTombolAwal = tombolSimpan
+    ? tombolSimpan.textContent
+    : "";
+
+if (tombolSimpan) {
+    tombolSimpan.disabled = true;
+    tombolSimpan.textContent = "Menyimpan...";
+}
+
     const data = {
         barang_id: pilihBarangMasuk.value,
         jenis_transaksi: "masuk",
@@ -233,6 +251,13 @@ formBarangMasuk.addEventListener("submit", async (event) => {
     } catch (error) {
         console.error(error);
         alert(error.message);
+    } finally {
+        transaksiSedangDisimpan = false;
+        
+if (tombolSimpan) {
+    tombolSimpan.disabled = false;
+    tombolSimpan.textContent = teksTombolAwal;
+}
     }
 });
 
