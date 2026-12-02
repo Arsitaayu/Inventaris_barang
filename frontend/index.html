@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PT. Maju Sejahtera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="company-logo">
+            <div>
+                <h2>PT. MAJU SEJAHTERA</h2>
+                <p>INVENTARIS MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-admin">
+            <img src="https://i.pravatar.cc/100?img=47" alt="Foto Admin">
+            <div>
+                <strong>Arsi</strong>
+                <span>Admin</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+
+        <nav class="sidebar-menu">
+            <a href="index.html" class="active">
+                <span class="menu-icon">⌂</span>
+                
+                Dashboard
+            </a>
+
+            <a href="barang.html">
+                <span class="menu-icon">▦</span>
+                Data Barang
+            </a>
+
+            <a href="kategori.html">
+                <span class="menu-icon">▤</span>
+                Kategori Barang
+            </a>
+
+            <a href="barang-masuk.html">
+                <span class="menu-icon">↓</span>
+                Barang Masuk
+            </a>
+
+            <a href="barang-keluar.html">
+                <span class="menu-icon">↑</span>
+                Barang Keluar
+            </a>
+
+            <a href="laporan.html">
+                <span class="menu-icon">▥</span>
+                Laporan
+            </a>
+
+            <a href="pengguna.html">
+                <span class="menu-icon">♙</span>
+                Pengguna
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Sistem Inventaris Barang</p>
+            <small>Versi 1.0</small>
+        </div>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div class="company-heading">
+                <h1>Dashboard</h1>
+                <p>Selamat datang di Sistem Informasi Inventaris Barang PT. Maju Sejahtera.</p>
+            </div>
+
+            <div class="admin-profile">
+                <img src="https://i.pravatar.cc/100?img=47" alt="Foto Admin">
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- KARTU STATISTIK -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Total Barang</p>
+                    <h2 id="totalBarang">0</h2>
+                    <span>Seluruh barang terdaftar</span>
+                </div>
+                <div class="stat-icon blue">▦</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Kategori Barang</p>
+                    <h2 id="totalKategori">0</h2>
+                    <span>Total kategori</span>
+                </div>
+                <div class="stat-icon teal">▤</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Barang Masuk</p>
+                    <h2 id="totalMasuk">0</h2>
+                    <span>Total transaksi masuk</span>
+                </div>
+                <div class="stat-icon green">↓</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Barang Keluar</p>
+                    <h2 id="totalKeluar">0</h2>
+                    <span>Total transaksi keluar</span>
+                </div>
+                <div class="stat-icon orange">↑</div>
+            </div>
+
+        </section>
+
+        <!-- GRAFIK DAN INFORMASI SISTEM -->
+        <section class="dashboard-charts">
+
+            <div class="chart-card">
+                <div class="chart-heading">
+                    <div>
+                        <h3>Grafik Transaksi Barang</h3>
+                        <p>Perbandingan barang masuk dan keluar</p>
+                    </div>
+                    <span class="chart-badge">Tahun 2026</span>
+                </div>
+
+                <div class="chart-area">
+                    <canvas id="grafikInventaris"></canvas>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Informasi Sistem</h3>
+                <p class="info-description">
+                    Ringkasan informasi inventaris perusahaan
+                </p>
+
+                <div class="info-line">
+                    <span>Status Sistem</span>
+                    <strong class="status-active">● Aktif</strong>
+                </div>
+
+                <div class="info-line">
+                    <span>Hak Akses</span>
+                    <strong>Administrator</strong>
+                </div>
+
+                <div class="info-line">
+                    <span>Pengelolaan</span>
+                    <strong>Inventaris Barang</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DAFTAR PRODUK -->
+        <section class="dashboard-product-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Daftar Produk Inventaris</h3>
+                    <p>Informasi barang yang terdaftar dalam sistem</p>
+                </div>
+
+                <a href="barang.html" class="btn-view-all">
+                    Lihat Semua Barang
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kode Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Satuan</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dashboardProductList">
+                        <tr>
+                            <td colspan="7" class="empty-data">
+                                Memuat data barang...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- STOK MENIPIS DAN TRANSAKSI -->
+        <section class="dashboard-bottom-grid">
+
+            <div class="dashboard-panel">
+                <div class="section-heading">
+                    <div>
+                        <h3>Stok Barang Menipis</h3>
+                        <p>Barang yang perlu diperhatikan</p>
+                    </div>
+                </div>
+
+                <div id="dashboardLowStock">
+                    <p class="empty-data">Memuat informasi stok...</p>
+                </div>
+            </div>
+
+            <div class="dashboard-panel">
+                <div class="section-heading">
+                    <div>
+                        <h3>Transaksi Terbaru</h3>
+                        <p>Aktivitas inventaris terakhir</p>
+                    </div>
+                </div>
+
+                <div id="dashboardRecentTransactions">
+                    <p class="empty-data">Memuat transaksi...</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            © 2026 PT. Maju Sejahtera. Sistem Inventaris Barang.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- LIBRARY GRAFIK -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- JAVASCRIPT DASHBOARD -->
+<script src="script.js"></script>
+
+</body>
+</html>

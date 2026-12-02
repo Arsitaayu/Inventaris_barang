@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Inventaris - PT. Maju Sejahtera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="company-logo">
+            <h2>PT. Maju Sejahtera</h2>
+            <p>Sistem Inventaris</p>
+        </div>
+
+        <div class="sidebar-admin">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Admin Sistem</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="index.html">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="barang.html">
+                <span>▤</span> Data Barang
+            </a>
+            <a href="kategori.html">
+                <span>▧</span> Kategori Barang
+            </a>
+            <a href="barang-masuk.html">
+                <span>↓</span> Barang Masuk
+            </a>
+            <a href="barang-keluar.html">
+                <span>↑</span> Barang Keluar
+            </a>
+            <a href="laporan.html" class="active">
+                <span>▥</span> Laporan
+            </a>
+            <a href="pengguna.html">
+                <span>♙</span> Pengguna
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>© 2026 PT. Maju Sejahtera</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div>
+                <h1>Laporan Inventaris</h1>
+                <p>Informasi dan rekapitulasi data inventaris barang</p>
+            </div>
+
+            <div class="header-date" id="tanggalHariIni"></div>
+        </header>
+
+        <!-- STATISTIK -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▤</div>
+                <div>
+                    <p>Total Data Barang</p>
+                    <h2 id="laporanTotalBarang">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon teal">↓</div>
+                <div>
+                    <p>Total Barang Masuk</p>
+                    <h2 id="laporanBarangMasuk">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">↑</div>
+                <div>
+                    <p>Total Barang Keluar</p>
+                    <h2 id="laporanBarangKeluar">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">▣</div>
+                <div>
+                    <p>Total Stok Tersedia</p>
+                    <h2 id="laporanTotalStok">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FILTER LAPORAN -->
+        <section class="dashboard-product-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Filter Laporan</h2>
+                    <p>Pilih jenis dan periode laporan yang ingin ditampilkan</p>
+                </div>
+            </div>
+
+            <div class="laporan-filter">
+
+                <div class="laporan-form-group">
+                    <label for="jenisLaporan">Jenis Laporan</label>
+                    <select id="jenisLaporan">
+                        <option value="semua">Semua Data Barang</option>
+                        <option value="masuk">Barang Masuk</option>
+                        <option value="keluar">Barang Keluar</option>
+                    </select>
+                </div>
+
+                <div class="laporan-form-group">
+                    <label for="tanggalMulai">Tanggal Mulai</label>
+                    <input type="date" id="tanggalMulai">
+                </div>
+
+                <div class="laporan-form-group">
+                    <label for="tanggalSelesai">Tanggal Selesai</label>
+                    <input type="date" id="tanggalSelesai">
+                </div>
+
+                <div class="laporan-filter-actions">
+                    <button type="button" class="btn-primary" id="btnFilterLaporan">
+                        Tampilkan
+                    </button>
+
+                    <button type="button" class="btn-secondary" id="btnResetLaporan">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TABEL LAPORAN -->
+        <section class="dashboard-product-section">
+
+            
+            <div class="section-heading">
+    <div>
+        <h2>Hasil Laporan</h2>
+        <p id="keteranganPeriode">
+            Rekapitulasi data inventaris barang
+        </p>
+    </div>
+
+    <div class="laporan-export">
+        <button type="button" class="btn-primary" id="btnCetakLaporan">
+            Cetak Laporan
+        </button>
+
+        <button type="button" class="btn-primary" id="btnCetakTransaksi">
+            Cetak Laporan Transaksi
+        </button>
+    </div>
+</div>
+            <div class="table-responsive">
+                <table class="product-table" id="tabelLaporan">
+                    <thead id="headerTabelLaporan">
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Satuan</th>
+                            <th>Lokasi</th>
+                            <th>Kondisi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="isiTabelLaporan">
+                        <tr>
+                            <td colspan="8" style="text-align:center">
+                                Memuat data laporan...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 PT. Maju Sejahtera - Sistem Informasi Inventaris Barang</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+
+<script src="laporan.js"></script>
+</body>
+</html>

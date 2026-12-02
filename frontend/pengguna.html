@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengguna - PT. Maju Sejahtera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+        <div class="company-logo">
+            <h2>PT. Maju Sejahtera</h2>
+            <p>Sistem Inventaris</p>
+        </div>
+
+        <div class="sidebar-admin">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Admin Sistem</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="index.html"><span>▦</span> Dashboard</a>
+            <a href="barang.html"><span>▤</span> Data Barang</a>
+            <a href="kategori.html"><span>▧</span> Kategori Barang</a>
+            <a href="barang-masuk.html"><span>↓</span> Barang Masuk</a>
+            <a href="barang-keluar.html"><span>↑</span> Barang Keluar</a>
+            <a href="laporan.html"><span>▥</span> Laporan</a>
+            <a href="pengguna.html" class="active"><span>♙</span> Pengguna</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>© 2026 PT. Maju Sejahtera</p>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Manajemen Pengguna</h1>
+                <p>Kelola akun dan hak akses pengguna sistem inventaris</p>
+            </div>
+            <div class="header-date" id="tanggalHariIni"></div>
+        </header>
+
+        <!-- RINGKASAN -->
+        <section class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon blue">♙</div>
+                <div>
+                    <p>Total Pengguna</p>
+                    <h2 id="totalPengguna">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon teal">♜</div>
+                <div>
+                    <p>Pengguna Admin</p>
+                    <h2 id="totalAdmin">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">♧</div>
+                <div>
+                    <p>Pengguna User/p>
+                    <h2 id="totalStaf">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Akun Aktif</p>
+                    <h2 id="totalAktif">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAFTAR PENGGUNA -->
+        <section class="dashboard-product-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Daftar Pengguna</h2>
+                    <p>Informasi akun dan hak akses pengguna</p>
+                </div>
+
+                <button type="button" class="btn-primary" id="btnTambahPengguna">
+                    + Tambah Pengguna
+                </button>
+            </div>
+
+            <div class="pengguna-toolbar">
+                <input
+                    type="text"
+                    id="cariPengguna"
+                    placeholder="Cari nama atau username..."
+                >
+
+                <select id="filterPeran">
+                    <option value="">Semua Peran</option>
+                    <option value="Admin">Admin</option>
+                    <option value="User">User</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Pengguna</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Peran</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelPengguna">
+                        <tr>
+                            <td colspan="7" style="text-align:center">
+                                Memuat data pengguna...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 PT. Maju Sejahtera - Sistem Informasi Inventaris Barang</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- MODAL TAMBAH / EDIT PENGGUNA -->
+<div class="modal-overlay" id="modalPengguna">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="judulModalPengguna">Tambah Pengguna</h2>
+            <button type="button" id="btnTutupPengguna">&times;</button>
+        </div>
+
+        <form id="formPengguna">
+            <input type="hidden" id="idPengguna">
+
+            <div class="form-group">
+                <label for="namaPengguna">Nama Lengkap</label>
+                <input type="text" id="namaPengguna" required>
+            </div>
+
+            <div class="form-group">
+                <label for="usernamePengguna">Username</label>
+                <input type="text" id="usernamePengguna" required>
+            </div>
+
+            <div class="form-group">
+                <label for="emailPengguna">Email</label>
+                <input type="email" id="emailPengguna" required>
+            </div>
+
+            <div class="form-group">
+                <label for="passwordPengguna">Password</label>
+                <input
+                    type="password"
+                    id="passwordPengguna"
+                    placeholder="Isi password untuk akun baru"
+                >
+                <small>Kosongkan saat edit jika tidak ingin mengganti password.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="peranPengguna">Hak Akses</label>
+                <select id="peranPengguna" required>
+                    <option value="">Pilih Peran</option>
+                    <option value="Admin">Admin</option>
+                    <option value="User">User</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="statusPengguna">Status Akun</label>
+                <select id="statusPengguna" required>
+                    <option value="Aktif">Aktif</option>
+                    <option value="Nonaktif">Nonaktif</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="btnBatalPengguna">
+                    Batal
+                </button>
+                <button type="submit" class="btn-primary">
+                    Simpan Pengguna
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="pengguna.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori Barang - PT. Maju Sejahtera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="company-logo">
+            <div>
+                <h2>PT. MAJU SEJAHTERA</h2>
+                <p>INVENTARIS MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-admin">
+            <img src="https://i.pravatar.cc/100?img=47" alt="Foto Admin">
+            <div>
+                <strong>Arsi</strong>
+                <span>Admin</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+
+        <nav class="sidebar-menu">
+            <a href="index.html">
+                <span class="menu-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="barang.html">
+                <span class="menu-icon">▦</span>
+                Data Barang
+            </a>
+
+            <a href="kategori.html" class="active">
+                <span class="menu-icon">▤</span>
+                Kategori Barang
+            </a>
+
+            <a href="barang-masuk.html">
+                <span class="menu-icon">↓</span>
+                Barang Masuk
+            </a>
+
+            <a href="barang-keluar.html">
+                <span class="menu-icon">↑</span>
+                Barang Keluar
+            </a>
+
+            <a href="laporan.html">
+                <span class="menu-icon">▥</span>
+                Laporan
+            </a>
+
+            <a href="pengguna.html">
+                <span class="menu-icon">♙</span>
+                Pengguna
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Sistem Inventaris Barang</p>
+            <small>Versi 1.0</small>
+        </div>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div class="company-heading">
+                <h1>Kategori Barang</h1>
+                <p>Kelola kategori inventaris barang PT. Maju Sejahtera.</p>
+            </div>
+
+            <div class="admin-profile">
+                <img src="https://i.pravatar.cc/100?img=47" alt="Foto Admin">
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATISTIK KATEGORI -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Total Kategori</p>
+                    <h2 id="jumlahKategori">0</h2>
+                    <span>Kategori terdaftar</span>
+                </div>
+                <div class="stat-icon teal">▤</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <p>Total Barang</p>
+                    <h2 id="jumlahBarang">0</h2>
+                    <span>Barang dalam kategori</span>
+                </div>
+                <div class="stat-icon blue">▦</div>
+            </div>
+
+        </section>
+
+        <!-- DAFTAR KATEGORI -->
+        <section class="dashboard-product-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Daftar Kategori Barang</h3>
+                    <p>Informasi kategori yang tersedia dalam sistem</p>
+                </div>
+
+                <button type="button" class="btn-view-all"
+                    id="btnTambahKategori">
+                    + Tambah Kategori
+                </button>
+            </div>
+
+            <div class="category-toolbar">
+                <input
+                    type="text"
+                    id="cariKategori"
+                    placeholder="Cari nama kategori..."
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Kategori</th>
+                            <th>Jumlah Barang</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelKategori">
+                        <tr>
+                            <td colspan="4" class="empty-data">
+                                Memuat data kategori...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            © 2026 PT. Maju Sejahtera. Sistem Inventaris Barang.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MODAL KATEGORI -->
+<div class="modal" id="modalKategori">
+    <div class="modal-content">
+
+        <h2 id="judulModalKategori">Tambah Kategori</h2>
+
+        <form id="formKategori">
+
+            <input type="hidden" id="idKategori">
+
+            <label for="namaKategori">Nama Kategori</label>
+<input
+    type="text"
+    id="namaKategori"
+    placeholder="Masukkan nama kategori"
+    required
+>
+
+<label for="jumlahBarangKategori">Jumlah Barang</label>
+<input
+    type="number"
+    id="jumlahBarangKategori"
+    placeholder="Masukkan jumlah barang"
+    min="0"
+    step="1"
+    required
+>
+
+            <div class="modal-actions">
+                <button type="button" id="btnBatalKategori">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn-view-all">
+                    Simpan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="kategori.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

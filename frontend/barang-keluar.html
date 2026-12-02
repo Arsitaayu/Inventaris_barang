@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barang Keluar - PT. Maju Sejahtera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+        <div class="company-logo">
+            <h2>PT. Maju Sejahtera</h2>
+            <p>Sistem Inventaris</p>
+        </div>
+
+        <div class="sidebar-admin">
+            <div class="admin-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Admin Sistem</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="index.html">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="barang.html">
+                <span>▤</span> Data Barang
+            </a>
+            <a href="kategori.html">
+                <span>▧</span> Kategori Barang
+            </a>
+            <a href="barang-masuk.html">
+                <span>↓</span> Barang Masuk
+            </a>
+            <a href="barang-keluar.html" class="active">
+                <span>↑</span> Barang Keluar
+            </a>
+            <a href="laporan.html">
+                <span>▥</span> Laporan
+            </a>
+            <a href="pengguna.html">
+                <span>♙</span> Pengguna
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>© 2026 PT. Maju Sejahtera</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Barang Keluar</h1>
+                <p>Kelola transaksi pengeluaran barang</p>
+            </div>
+            <div class="header-date" id="tanggalHariIni"></div>
+        </header>
+
+        <!-- STATISTIK -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⇧</div>
+                <div>
+                    <p>Total Transaksi Keluar</p>
+                    <h2 id="totalTransaksiKeluar">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">▤</div>
+                <div>
+                    <p>Total Barang Keluar</p>
+                    <h2 id="totalJumlahKeluar">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon teal">▣</div>
+                <div>
+                    <p>Jenis Barang Keluar</p>
+                    <h2 id="totalJenisKeluar">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TABEL BARANG KELUAR -->
+        <section class="dashboard-product-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Data Transaksi Barang Keluar</h2>
+                    <p>Daftar barang yang telah dikeluarkan</p>
+                </div>
+
+                <button class="btn-primary" id="btnTambahKeluar">
+                    + Tambah Barang Keluar
+                </button>
+            </div>
+
+            <div class="table-toolbar">
+                <input
+                    type="text"
+                    id="cariBarangKeluar"
+                    placeholder="Cari kode atau nama barang..."
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kode Transaksi</th>
+                            <th>Tanggal Keluar</th>
+                            <th>Kode Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Jumlah Keluar</th>
+                            <th>Satuan</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelBarangKeluar">
+                        <tr>
+                            <td colspan="10">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>© 2026 PT. Maju Sejahtera - Sistem Informasi Inventaris Barang</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- MODAL TAMBAH / EDIT -->
+<div class="modal-overlay" id="modalBarangKeluar">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2 id="judulModalKeluar">Tambah Barang Keluar</h2>
+            <button type="button" id="btnTutupKeluar">&times;</button>
+        </div>
+
+        <form id="formBarangKeluar">
+
+            <input type="hidden" id="idKeluar">
+
+            <div class="form-group">
+                <label for="tanggalKeluar">Tanggal Keluar</label>
+                <input type="date" id="tanggalKeluar" required>
+            </div>
+
+            <div class="form-group">
+                <label for="pilihBarangKeluar">Nama Barang</label>
+                <select id="pilihBarangKeluar" required>
+                    <option value="">Memuat barang...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jumlahKeluar">Jumlah Keluar</label>
+                <input
+                    type="number"
+                    id="jumlahKeluar"
+                    min="1"
+                    placeholder="Masukkan jumlah barang"
+                    required
+                >
+                <small id="infoStokKeluar"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="tujuanKeluar">Tujuan</label>
+                <input
+                    type="text"
+                    id="tujuanKeluar"
+                    placeholder="Masukkan tujuan pengeluaran"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="keteranganKeluar">Keterangan</label>
+                <textarea
+                    id="keteranganKeluar"
+                    placeholder="Masukkan keterangan"
+                    rows="3"
+                ></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="btnBatalKeluar">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn-primary" id="btnSimpanKeluar">
+                    Simpan Transaksi
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="barang_keluar.js"></script>
+
+</body>
+</html>

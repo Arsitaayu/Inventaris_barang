@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Barang - PT. Maju Sejahtera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="company-logo">
+            <div>
+                <h2>PT. MAJU SEJAHTERA</h2>
+                <p>INVENTARIS MANAGEMENT SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="sidebar-admin">
+            <img src="https://i.pravatar.cc/100?img=47" alt="Foto Admin">
+            <div>
+                <strong>Arsi</strong>
+                <span>Admin</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MENU UTAMA</p>
+
+        <nav class="sidebar-menu">
+            <a href="index.html">
+                <span class="menu-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="barang.html" class="active">
+                <span class="menu-icon">▦</span>
+                Data Barang
+            </a>
+
+            <a href="kategori.html">
+                <span class="menu-icon">▤</span>
+                Kategori Barang
+            </a>
+
+            <a href="barang-masuk.html">
+                <span class="menu-icon">↓</span>
+                Barang Masuk
+            </a>
+
+            <a href="barang-keluar.html">
+                <span class="menu-icon">↑</span>
+                Barang Keluar
+            </a>
+
+            <a href="laporan.html">
+                <span class="menu-icon">▥</span>
+                Laporan
+            </a>
+
+            <a href="pengguna.html">
+                <span class="menu-icon">♙</span>
+                Pengguna
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Sistem Inventaris Barang</p>
+            <small>Versi 1.0</small>
+        </div>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="dashboard-main">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div class="company-heading">
+                <h1>Data Barang</h1>
+                <p>Kelola seluruh data inventaris barang PT. Maju Sejahtera.</p>
+            </div>
+
+            <div class="admin-profile">
+                <img src="https://i.pravatar.cc/100?img=47" alt="Foto Admin">
+                <div>
+                    <strong>Administrator</strong>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATISTIK BARANG -->
+       <!-- STATISTIK BARANG -->
+<section class="dashboard-stats">
+
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Total Barang</p>
+            <h2 id="jumlahDataBarang">0</h2>
+            <span>Seluruh barang terdaftar</span>
+        </div>
+        <div class="stat-icon blue">▦</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Total Stok</p>
+            <h2 id="jumlahTotalStok">0</h2>
+            <span>Jumlah seluruh persediaan</span>
+        </div>
+        <div class="stat-icon teal">▤</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-info">
+            <p>Stok Menipis</p>
+            <h2 id="jumlahStokMenipis">0</h2>
+            <span>Barang dengan stok 5 atau kurang</span>
+        </div>
+        <div class="stat-icon orange">!</div>
+    </div>
+
+</section>
+
+        <!-- DAFTAR BARANG -->
+        <section class="dashboard-product-section">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Daftar Barang Inventaris</h3>
+                    <p>Informasi seluruh barang yang terdaftar dalam sistem</p>
+                </div>
+
+                <button type="button" class="btn-view-all"
+                    id="btnTambah">
+                    + Tambah Barang
+                </button>
+            </div>
+
+            <div class="category-toolbar">
+                <input
+                    type="text"
+                    id="cariBarang"
+                    placeholder="Cari kode atau nama barang..."
+                >
+            </div>
+
+            <div class="table-responsive">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kode Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Satuan</th>
+                            <th>Lokasi</th>
+                            <th>Kondisi</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelBarang">
+                        <tr>
+                            <td colspan="9" class="empty-data">
+                                Memuat data barang...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            © 2026 PT. Maju Sejahtera. Sistem Inventaris Barang.
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- MODAL TAMBAH BARANG -->
+<div class="modal" id="modalBarang">
+    <div class="modal-content">
+
+        <h2>Tambah Barang</h2>
+
+        <form id="formBarang">
+
+            <label for="kategori_id">Kategori</label>
+<select id="kategori_id" required>
+    <option value="">Pilih Kategori</option>
+</select>
+
+            <label for="kodeBarang">Kode Barang</label>
+            <input type="text" id="kodeBarang"
+                placeholder="Contoh: BRG001" required>
+
+            <label for="namaBarang">Nama Barang</label>
+            <input type="text" id="namaBarang"
+                placeholder="Masukkan nama barang" required>
+
+            <label for="stokBarang">Stok</label>
+            <input type="number" id="stokBarang"
+                min="0" placeholder="Masukkan jumlah stok" required>
+
+            <label for="satuanBarang">Satuan</label>
+            <input type="text" id="satuanBarang"
+                placeholder="Contoh: Unit, Pcs, Box" required>
+
+            <label for="lokasiBarang">Lokasi</label>
+            <input type="text" id="lokasiBarang"
+                placeholder="Masukkan lokasi barang">
+
+            <label for="kondisiBarang">Kondisi</label>
+            <select id="kondisiBarang" required>
+                <option value="">Pilih kondisi</option>
+                <option value="baik">Baik</option>
+                <option value="rusak ringan">Rusak Ringan</option>
+                <option value="rusak berat">Rusak Berat</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" id="btnBatal">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn-view-all">
+                    Simpan Barang
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="barang.js"></script>
+
+</body>
+</html>
