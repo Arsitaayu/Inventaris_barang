@@ -367,15 +367,5 @@ docker ps
 
 Backend yang berjalan di dalam container tetap terhubung dengan database MySQL lokal melalui konfigurasi koneksi yang telah disiapkan.
 
-12. Penggunaan GitHub
 
-GitHub digunakan sebagai tempat penyimpanan kode program sekaligus untuk mencatat perubahan selama proses pengerjaan project.
-
-Setiap perubahan penting disimpan melalui commit dengan pesan yang menjelaskan bagian yang ditambahkan atau diperbaiki. Dengan begitu, perkembangan pengerjaan aplikasi dapat dilihat melalui riwayat commit secara bertahap.
-
-Melalui penggunaan GitHub, kode program juga dapat disimpan secara online sehingga lebih mudah diakses dan dikelola.
-
-Repository project ini dapat diakses melalui:
-
-https://github.com/Arsitaayu/Inventaris_barang
 
