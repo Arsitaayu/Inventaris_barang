@@ -1,4 +1,4 @@
-SISTEM INFORMASI INVENTARIS BARANG PT. MAJU SEJAHTERA
+SISTEM INFORMASI INVENTARIS BARANG 
 
 IDENTITAS DAN PENGUMPULAN PROYEK
 
@@ -7,7 +7,7 @@ NPM: 2371020059
 Kelas:D
 Mata Kuliah : Kompre Pemrograman Dasar
 
-Judul Proyek: Sistem Informasi Inventaris Barang PT. Maju Sejahtera
+Judul Proyek: Sistem Informasi Inventaris Barang 
 
 Link Repository GitHub:
 https://github.com/Arsitaayu/Inventaris_barang
@@ -19,7 +19,7 @@ https://drive.google.com/file/d/15Trf1OLwVCAs-qEZoyaXz5aqFiI4r6So/view?usp=shari
 
 1. Deskripsi Proyek
 
-Sistem Informasi Inventaris Barang PT. Maju Sejahtera merupakan aplikasi berbasis web yang saya buat untuk membantu proses pengelolaan inventaris barang. Aplikasi ini digunakan untuk mencatat data barang, mengelola kategori, mencatat transaksi barang masuk dan keluar, serta memantau jumlah stok yang tersedia.
+Sistem Informasi Inventaris Barang  merupakan aplikasi berbasis web yang saya buat untuk membantu proses pengelolaan inventaris barang. Aplikasi ini digunakan untuk mencatat data barang, mengelola kategori, mencatat transaksi barang masuk dan keluar, serta memantau jumlah stok yang tersedia.
 
 Pembuatan aplikasi ini bertujuan agar proses pendataan inventaris dapat dilakukan dengan lebih mudah dan teratur. Data yang dimasukkan ke dalam aplikasi akan disimpan pada database MySQL sehingga dapat ditampilkan kembali ketika dibutuhkan.
 
